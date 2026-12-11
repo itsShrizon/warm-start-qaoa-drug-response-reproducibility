@@ -5,7 +5,7 @@ Code and archived results for the IonQ Forte-1 study: 25 executions, 5,300 shots
 | Task | Guide |
 |---|---|
 | Rebuild tables and figures or rerun analyses | [Reproduction](docs/reproduction.md) |
-| Find Tables S1–S11 and Figures S1–S3 | [Supplementary material](docs/supplementary.md) |
+| Find Tables S1–S12 and Figures S1–S3 | [Supplementary material](docs/supplementary.md) |
 | Obtain original DREAM measurements | [Source data access](docs/data-access.md) |
 
 ## Files

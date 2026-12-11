@@ -1,9 +1,9 @@
-\documentclass[utf8]{frontiers_suppmat}
-\usepackage{url,hyperref,microtype,booktabs,longtable}
-\usepackage[singlespacing]{setspace}
+% Supplementary Information for Scientific Reports
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl,hyperref,microtype,booktabs,longtable,graphicx,amsmath,amssymb}
 \hypersetup{hidelinks}
-\setlength{\headheight}{20pt}
-\setlength{\headsep}{15pt}
+\emergencystretch=3em
 \input{supp_feas_rows}
 \input{supp_hit_rows}
 \input{supp_panel_rows}
@@ -11,12 +11,14 @@
 \input{supp_recovered_quality}
 \input{supp_larger_controls}
 \input{supp_larger_hardware}
+\input{supp_cond_rows}
 \begin{document}
-\onecolumn
-\firstpage{1}
-\title[Supplementary Material]{{\helveticaitalic{Supplementary Material}}}
-{\setlength{\parindent}{0pt}\maketitle}
-
+\begin{center}
+{\Large\bfseries Supplementary Information}\par\vspace{0.5em}
+{\large Feasibility gains do not guarantee optimum recovery in warm-start QAOA on a trapped-ion processor}\par\vspace{0.75em}
+Tanzir Hossain, Rajib Rana, Prabal Datta Barua, Abu Ali Ibn Sina, Niall Higgins, Pascal Elahi, Robert Sang, and Bj\"orn W. Schuller
+\end{center}
+\vspace{1em}
 \section{Hardware dataset}
 We analyze 25 completed IonQ Forte-1 tasks, counting one duplicate 10-qubit download once. Twenty-four tasks have 200 shots and one 6-qubit task has 500 shots, totaling 5,300. Each record contains the measured-qubit order, submitted OpenQASM, output probabilities and task metadata. Every circuit matches an archived instance definition.
 
@@ -100,11 +102,11 @@ Before optimization, we use NumPy seed 20260905 to draw four panels without repl
 Each panel has 12 qubits, 162 feasible assignments and one optimum. The package records the design and source-file hashes. Table~S3 includes all three initialization seeds per panel; Table~S11 reports the expanded CAMA-1 and second-cell-line results.
 
 \begin{table}[h!]
-\caption{Noiseless results for four panels and three seeds per panel. Valid: feasible probability. Other probability columns report per-shot optimum recovery. All probabilities are percentages; uniform feasible sampling gives $100/162$. Greedy search finds the four panel optima in 36, 50, 36 and 36 evaluations, respectively.}
-\centering\small
-\begin{tabular}{rrrrrr}
+\caption{Noiseless results for four panels and three seeds per panel. Valid: feasible probability. $P_\star$ reports unconditional per-shot optimum probability and $P(\star\mid\mathcal F)=P_\star/P_{\mathcal F}$ reports conditional optimum probability among feasible outputs. All probabilities are percentages; uniform feasible sampling gives $100/162=0.617\%$ both unconditionally and conditionally. Greedy search finds the four panel optima in 36, 50, 36 and 36 evaluations, respectively.}
+\centering\scriptsize
+\begin{tabular}{rrrrrrrr}
 \toprule
-Panel & Seed & Valid & Ideal optimum & Prior optimum & Feasible optimum\\
+Panel & Seed & Valid & Ideal $P_\star$ & Ideal $P(\star\mid\mathcal F)$ & Prior $P_\star$ & Prior $P(\star\mid\mathcal F)$ & Feasible $P_\star$\\
 \midrule
 \PanelRows
 \bottomrule
@@ -170,11 +172,12 @@ We initialize amplitudes and phases in Gray-code order within blocks of $2^{16}$
 At 25 qubits, the maximum complex64 amplitude error relative to complex128 is $4.14\times10^{-8}$; total feasible probability differs by $2.29\times10^{-10}$. The maximum relative error among feasible probabilities is $7.77\times10^{-7}$. Both precisions pass independent comparisons on all six original circuits. The 30- and 35-qubit state norms differ from one by less than $4\times10^{-8}$. Calculations take 8.90 and 270.46 seconds, respectively, excluding queueing and setup. These timings measure simulation only and exclude quantum hardware training and execution.
 
 \begin{table}[h!]
-\caption{Noiseless and classical controls for six circuits. Probabilities and normalized quality are rounded percentages. $|\mathcal F|$: feasible assignments; $P_{\mathcal F}$: feasible probability; $P_\star$: per-draw optimum probability; mean $u$: quality conditional on feasibility. Identical hardware repetitions share one ideal reference.}
-\centering\small
-\begin{tabular}{rrlrrr}
+\caption{Noiseless and classical controls for six larger circuits. Probabilities and normalized quality are rounded percentages. $|\mathcal F|$: feasible assignments; $P_{\mathcal F}$: feasible probability; $P_\star$: per-draw optimum probability; $P(\star\mid\mathcal F)=P_\star/P_{\mathcal F}$: conditional optimum probability among feasible outputs; $P_{\mathrm{hit}}(200)=1-(1-P_\star)^{200}$: ideal probability of at least one optimum in 200 draws; mean $u$: quality conditional on feasibility. Identical hardware repetitions share one ideal reference.}
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrlrrrrr}
 \toprule
-$q$ & $|\mathcal F|$ & Distribution & $P_{\mathcal F}$ & $P_\star$ & Mean $u$\\
+$q$ & $|\mathcal F|$ & Distribution & $P_{\mathcal F}$ & $P_\star$ & $P(\star\mid\mathcal F)$ & $P_{\mathrm{hit}}(200)$ & Mean $u$\\
 \midrule
 \LargerControlRows
 \bottomrule
@@ -182,11 +185,11 @@ $q$ & $|\mathcal F|$ & Distribution & $P_{\mathcal F}$ & $P_\star$ & Mean $u$\\
 \end{table}
 
 \begin{table}[h!]
-\caption{Hardware executions corresponding to Table~S6. Each batch has 200 shots; values are percentages. Dates and times are UTC in 2026. $P_\star$ is the observed optimum fraction. Main Table~2 and Figure~1B give pointwise feasibility intervals; Table~S5 gives best-sample gaps.}
-\centering\small
-\begin{tabular}{rlrrr}
+\caption{Hardware executions corresponding to Table~S6. Each batch has 200 shots; values are percentages except Valid/$N$. Dates and times are UTC in 2026. $P_\star$ is the observed unconditional optimum fraction across 200 shots; $P(\star\mid\mathcal F)$ is the conditional optimum percentage among feasible shots. Main Table~2 and Figure~1B give pointwise feasibility intervals; Table~S5 gives best-sample gaps.}
+\centering\scriptsize
+\begin{tabular}{rlrrrrr}
 \toprule
-$q$ & UTC date/time & Feasible & Optimum & Mean $u$\\
+$q$ & UTC date/time & Valid/$N$ & Feasible & $P_\star$ & $P(\star\mid\mathcal F)$ & Mean $u$\\
 \midrule
 \LargerHardwareRows
 \bottomrule
@@ -196,13 +199,27 @@ $q$ & UTC date/time & Feasible & Optimum & Mean $u$\\
 \clearpage
 \input{results}
 \clearpage
+\section{Conditional optimum probabilities for the original six-task series}
+\begin{table}[h!]
+\caption{Unconditional ($P_\star$) and conditional ($P(\star\mid\mathcal F)=P_\star/P_{\mathcal F}$) optimum probabilities (percent) across all controls and archived hardware batches for the original six reference circuits. Uniform feasible sampling has $P_{\mathcal F}=100\%$ so $P(\star\mid\mathcal F)=P_\star=1/|\mathcal F|$. Valid/$N$ gives the feasible-shot denominator behind each hardware conditional estimate.}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{rrrrrrlrr}
+\toprule
+$q$ & Prior $P_\star$ & Prior $P(\star\mid\mathcal F)$ & Ideal $P_\star$ & Ideal $P(\star\mid\mathcal F)$ & Feas.\ $1/|\mathcal F|$ & HW Valid/$N$ & HW $P_\star$ & HW $P(\star\mid\mathcal F)$\\
+\midrule
+\SupplementCondRows
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Complete task inventory}
 The inventory lists all 25 completed tasks by circuit width, nonzero dose choices, UTC date/time in 2026 and UUID, including the six original reference tasks.
 \input{supp_task_inventory}
 
 \clearpage
 \section{Reproduction}
-The reproducibility repository is \url{https://github.com/itsShrizon/warm-start-qaoa-drug-response-reproducibility} (release v1.2.0). Compile \texttt{reproduction/overleaf/supplement.tex} for Tables~S1--S11 and Figures~S1--S3: sampling controls, solution quality, repeated executions, classical search, weight sensitivity, mixer comparisons and expanded panels.
+The reproducibility repository is \url{https://github.com/itsShrizon/warm-start-qaoa-drug-response-reproducibility} (release v1.3.0), archived via Zenodo upon release. Compile \texttt{reproduction/overleaf/supplement.tex} for Tables~S1--S12 and Figures~S1--S3: sampling controls, solution quality, repeated executions, classical search, weight sensitivity, mixer comparisons, expanded panels and conditional optimum probabilities.
 
 From the package directory, run \texttt{python reanalysis.py} to analyze the bundled records, then \texttt{python build\_figures.py}. Run \texttt{python -m unittest discover -p test\_reanalysis.py -v} for circuit and scorer checks. Analysis runs offline; the package records Python, NumPy, matplotlib and PennyLane versions.
 
@@ -211,4 +228,6 @@ Run \texttt{python quality\_analysis.py} for score distributions and greedy sear
 Run \texttt{python analyze\_recovered\_hardware.py} to check the downloaded tasks and reconstruct their observations, then \texttt{python build\_recovered\_outputs.py} for expanded tables and the repeat plot. Run \texttt{python -m unittest discover -p test\_recovered\_hardware.py -v} to check enumeration through 35 qubits, agreement with the original six records, duplicate handling and grouping by circuit identity.
 
 The directory \texttt{analysis/larger\_noiseless/} contains the submitted package, completed archive, four result JSON files, Slurm logs and accounting record. The archive includes the final batch script and code. Recalculate with \texttt{python larger\_noiseless.py --qubits 18 --output result.json}, substituting 20, 21 or 25. Run \texttt{python build\_larger\_outputs.py} to check saved outputs and generate Tables~S6--S7, then \texttt{python build\_figures.py} for the two-panel feasibility figure. Run all scientific checks with \texttt{python -m unittest discover -p test\_*.py -v}.
+
+
 \end{document}

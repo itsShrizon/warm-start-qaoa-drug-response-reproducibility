@@ -10,7 +10,7 @@ Exhaustive enumeration is the exact solver: it evaluates each feasible assignmen
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{lrrrrrr}
-\caption{Classical search at $\lambda=0.6$. H01--H14 are hardware models, C01--C35 are all CAMA-1 panels, and V1--V4 are 647-V panels. Exact: enumeration evaluations, equal to $|\mathcal F|$. Greedy: total unique evaluations, including partial construction states, and optimum recovery. SA: percentage of 100 seeds reaching the optimum and median evaluations to first hit among successful seeds.}\\
+\caption{Classical search at $\lambda=0.6$. H01--H14 are hardware models, C01--C35 are all CAMA-1 panels, and V1--V4 are 647-V panels. Exact: enumeration evaluations, equal to $|\mathcal F|$. Greedy: unique evaluations and optimum recovery. SA: percentage of 100 seeds reaching the optimum and median evaluations to first hit among successful seeds.}\\
 \toprule
 Model & $q$ & Exact & Greedy eval. & Hit & SA (\%) & First hit\\
 \midrule
@@ -474,7 +474,7 @@ V4 & 0.0039 & 0.0016 & 0.0020 & 0.0023 & 0.6173 & no \\
 \begin{figure}[h!]
 \centering
 \includegraphics[width=\textwidth]{figures/figureS3.pdf}
-\caption{Ideal penalty-QAOA optimum probability for all expanded panels and all three training seeds. The dashed line is uniform feasible sampling, at $100/162$ percent. Panel labels match Table~S11. Left: all CAMA-1 panels. Right: the four 647-V panels selected by measurement coverage.}
+\caption{Ideal penalty-QAOA optimum probability for all expanded panels and all three training seeds. The dashed line is uniform feasible sampling, at $100/162$ percent. Panel labels match Table~S11. Left: all CAMA-1 panels. Right: the four 647-V panels selected by measurement coverage. The panels use different vertical scales.}
 \end{figure}
 
 \clearpage

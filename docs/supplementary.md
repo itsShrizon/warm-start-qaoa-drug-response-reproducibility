@@ -13,6 +13,7 @@ The supplementary document contains the detailed controls, methods and task inve
 | Table S9 | Score-weight sensitivity |
 | Table S10 | Grover-mixer comparisons |
 | Table S11 | All CAMA-1 panels and four 647-V panels |
+| Table S12 | Conditional and unconditional optimum probabilities for the six original circuits |
 | Figure S1 | Score distributions for six reference batches |
 | Figure S2 | Repeated executions of identical circuits |
 | Figure S3 | Optimum probabilities across expanded panels |

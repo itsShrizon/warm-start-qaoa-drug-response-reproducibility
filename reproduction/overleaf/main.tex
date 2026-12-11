@@ -1,68 +1,76 @@
-% Frontiers Brief Research Report; official Harvard class, one-column review layout.
-% Compile with pdfLaTeX + BibTeX. Main document: main.tex.
-\documentclass[utf8]{FrontiersinHarvard}
-\usepackage{url,hyperref,lineno,microtype,booktabs}
-\usepackage[singlespacing]{setspace}
+% Scientific Reports submission manuscript
+% Single-column, line-numbered LaTeX prepared for Scientific Reports.
+% Journal guidance encourages the Springer Nature template; Scientific Reports also
+% accepts LaTeX manuscripts. This version uses standard Computer Modern fonts and
+% a simple single-column review layout to avoid clipping and conversion problems.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{authblk}
+\usepackage{xurl,hyperref,microtype,booktabs,longtable,array}
+\usepackage[square,numbers,sort&compress]{natbib}
+\usepackage{lineno}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{amsmath,amssymb}
 \usepackage{accsupp}
 \hypersetup{hidelinks}
-% Allow the official running head its measured height without moving the text block.
-\setlength{\headheight}{20pt}
-\setlength{\headsep}{15pt}
+\emergencystretch=3em
 \linenumbers
-\def\keyFont{\fontsize{8}{11}\helveticabold}
-\input{author_details}
-\input{table1_rows}
-\input{recovered_rows}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\renewcommand\Authfont{\normalsize}
+\renewcommand\Affilfont{\small}
+\renewcommand\thefootnote{\fnsymbol{footnote}}
 \newcommand{\Fset}{\mathcal{F}}
 \newcommand{\altfigure}[3]{\BeginAccSupp{method=escape,ActualText={#2}}\includegraphics[width=#3]{#1}\EndAccSupp{}}
+\input{table1_rows}
+\input{recovered_rows}
+\input{table_circuit_map}
 
+\title{Feasibility gains do not guarantee optimum recovery in warm-start QAOA on a trapped-ion processor}
 
-\firstpage{1}
-\title[Warm-Start QAOA Benchmarking]{Feasibility and optimum recovery in warm-start quantum optimization for a drug-response model on a trapped-ion processor}
+\author[1]{Tanzir Hossain}
+\author[2]{Rajib Rana\thanks{Correspondence: Rajib.Rana@unisq.edu.au}}
+\author[2,7]{Prabal Datta Barua}
+\author[3]{Abu Ali Ibn Sina}
+\author[2,4]{Niall Higgins}
+\author[8]{Pascal Elahi}
+\author[2]{Robert Sang}
+\author[5,6]{Bj\"orn W. Schuller}
 
+\affil[1]{BRAC University, Dhaka, Bangladesh}
+\affil[2]{University of Southern Queensland, Springfield Central, QLD, Australia}
+\affil[3]{School of Biotechnology and Biomolecular Sciences, UNSW Sydney, Sydney, NSW, Australia}
+\affil[4]{Mental Health and Specialist Services, West Moreton Health, Brisbane, QLD, Australia}
+\affil[5]{GLAM--Group on Language, Audio, and Music, Imperial College London, London, United Kingdom}
+\affil[6]{Chair of Health Informatics, Technical University of Munich (TUM), Munich, Germany}
+\affil[7]{Cogninet AI, Brisbane, QLD, Australia}
+\affil[8]{Pawsey Supercomputing Research Centre, Kensington, WA, Australia}
 
+\date{}
 
 \begin{document}
-
-\onecolumn
-% \firstpage{1}
-
-% \title[Warm-Start QAOA Benchmarking]
-% {Benchmarking warm-start QAOA for constrained optimization on trapped-ion hardware}
-
-\author[\firstAuthorLast]{\Authors}
-
-\address{}
-\correspondance{}
-\extraAuth{}
-
-{\setlength{\parindent}{0pt}\maketitle}
-\input{manuscript_counts}
-\noindent\textbf{Article type:} Brief Research Report\quad
-\textbf{Main-text words:} \MainTextWords\quad
-\textbf{Figures:} 2\quad\textbf{Tables:} 2
-
+\maketitle
 \begin{abstract}
-\section{}
-We evaluate whether warm-start quantum approximate optimization algorithm (QAOA) can find the best drug-and-dose assignments in a model built from measured individual and pairwise drug responses. A warm start uses classical information to guide the circuit's initial state. On the IonQ Forte-1 processor, this approach returned valid assignments more often than uniformly random binary strings. However, producing valid assignments did not consistently lead to finding the best assignment. Across twelve reference circuits, ideal, noiseless QAOA improved the probability of finding an optimum over equally likely sampling of valid assignments in only four cases. Hardware often performed below the noiseless prediction for the same circuit, while classical greedy search solved every hardware-associated model within 200 score evaluations. We analyzed 25 completed hardware tasks containing 5,300 measurements from 18 circuits and 14 problem instances. These used 6--35 qubits and at most 4,900 valid assignments, allowing us to check every valid assignment and determine the exact optima. Noiseless calculations cover the original six circuits and six wider circuits. At 35 qubits, the ideal probability of a valid output was 35.85\%, whereas hardware returned only 7 valid outputs in 200 measurements; the ideal optimum probability was also below both sampling controls. Further simulations improved optimum probability over uniform valid sampling in 28 of 35 CAMA-1 compound panels and none of four 647-V panels. Classical simulated annealing solved all these panels for every tested random seed. A Grover mixer, which keeps the circuit within valid assignments, preserved validity and improved optimum probability over uniform valid sampling in all ten tested models.
-
-
-\tiny
-\keyFont{\section{Keywords:} quantum approximate optimization, warm start, trapped-ion quantum computing, feasibility, classical baselines, drug-response modeling, constrained optimization}
+Warm-start QAOA uses classical information to guide circuit initialization, but a larger fraction of feasible outputs does not necessarily imply better optimization. We present a systematic benchmarking methodology applied to computational-surrogate drug-and-dose optimization models derived from measured individual and pairwise anticancer-compound responses using 25 archived tasks from a single IonQ Forte-1 trapped-ion processor (5,300 measurements), spanning 18 circuits, 14 instances and 6--35 qubits. The feasible spaces contained at most 4,900 assignments, allowing exact identification of the optimum in every model while limiting asymptotic scaling claims. We compared hardware outputs with each circuit's initial distribution, noiseless prediction, uniform feasible sampling and classical search, reporting feasibility, conditional optimum probability among feasible outputs $P(\text{optimum}\mid\Fset)$, and unconditional per-shot optimum probability together. Hardware increased feasibility relative to uniform binary sampling, but optimum recovery was inconsistent. Across twelve headline reference circuits, ideal QAOA exceeded uniform feasible sampling in conditional optimum probability in eight, yet exceeded it in unconditional optimum probability in only four because infeasible draws dilute per-shot recovery. At 35 qubits, zero observed optima in 200 shots is unsurprising under the ideal model (2.37\% chance of at least one hit), whereas the clearer hardware discrepancy is in feasibility (7/200, or 3.5\%, versus 35.85\% ideal). Greedy search found the optimum for all hardware-associated models within 200 objective evaluations, demonstrating strong simple classical baselines on these instances without claiming resource equivalence or universal classical advantage. Additional simulations showed instance-dependent gains, while a simulation-only Grover-mixer configuration retained validity in the tested models. These results support separate reporting of feasibility, conditional and unconditional optimum recovery, and classical controls, and do not establish quantum computational advantage or a general limitation of QAOA.
 \end{abstract}
+
+\noindent\textbf{Keywords:} quantum approximate optimization; warm start; trapped-ion quantum computing; constrained optimization; feasibility; drug-response modeling
 
 \section{Introduction}
 Selecting a combination of anticancer compounds requires accounting for the response to each compound and for interactions between them. Dose choices add another set of decisions. Experimental combination screens provide measurements for constructing such models, but a computational score still needs to be distinguished from a validated treatment response \citep{menden2019}. Here, drug-and-dose selection provides a measured-data setting in which to examine how reliably a quantum optimization method finds high-scoring, valid choices.
 
 A constrained optimization method must satisfy two goals: return a choice that obeys the rules and find a choice with a high score. We call these properties feasibility and solution quality. A quantum circuit can improve feasibility over random binary strings while doing little to improve solution quality. We examine this distinction using archived executions of warm-start QAOA on a trapped-ion processor.
 
-QAOA alternates score-dependent cost phases and mixing operations that change measurement probabilities \citep{farhi2014}. Warm-start methods use classical information to choose the initial state and sometimes the mixer \citep{egger2021}. Constraint-preserving mixers keep evolution within valid assignments \citep{hadfield2019}. We assess the contributions of initialization and circuit evolution separately, alongside output feasibility.
+QAOA alternates score-dependent cost phases and mixing operations that change measurement probabilities \citep{farhi2014}. Warm-start methods use classical information to choose the initial state and, in jointly designed constructions, a matching mixer \citep{egger2021,tate2023}. Constraint-preserving mixers keep evolution within valid assignments \citep{hadfield2019}. We assess the contributions of initialization and circuit evolution separately, alongside output feasibility.
 
-Earlier studies reported warm-start improvements for portfolio selection and MaxCut graph partitioning \citep{egger2021}, and trapped-ion optimization through 40 qubits \citep{pagano2020}. \citet{niroula2022} compared feasibility and solution quality with uniform feasible sampling at 14 and 20 qubits. \citet{ramos2026} studied drug-combination quadratic unconstrained binary optimization (QUBO) models using simulated quantum and classical annealing. These studies motivate feasible-sampling controls and classical searches that use objective scores \citep{koch2026,sankar2024}. We connect those controls with archived drug-dose circuits, exact optima and noiseless predictions to distinguish initialization, circuit behavior and hardware execution.
+Earlier studies reported warm-start improvements for portfolio selection and MaxCut graph partitioning \citep{egger2021,tate2023}, trapped-ion optimization through 40 qubits \citep{pagano2020}, and application-oriented constrained QAOA studies examining how performance depends on Ising formulation, circuit depth, parameter initialization and classical optimizers \citep{azad2023}. Niroula et al.~\citep{niroula2022} compared feasibility and solution quality with uniform feasible sampling at 14 and 20 qubits. Ramos et al.~\citep{ramos2026} studied drug-combination quadratic unconstrained binary optimization (QUBO) models using simulated quantum and classical annealing. These studies motivate feasible-sampling controls, classical searches that use objective scores, and explicit accounting of solution quality alongside computational effort \citep{koch2026,sankar2024,lubinski2024}. We connect those controls with archived drug-dose circuits, exact optima and noiseless predictions to distinguish initialization, circuit behavior and hardware execution.
 
 Our model uses data from the AstraZeneca--Sanger Drug Combination DREAM study \citep{menden2019}. We compare 25 hardware executions with the initial sampling distributions, noiseless calculations of the same circuits, exact optima, and classical search. Four additional compound panels test whether sampling gains extend to problems with different optima. Further simulations cover all CAMA-1 panels, a second cell line, other score weights, and a mixer that preserves feasibility. We report both circuit width, which measures qubit resources, and the number of valid assignments, which measures the choices the optimization must search.
 
-\section{Method}
+The contribution is a systematic benchmarking methodology and controlled decomposition of performance rather than a claim of quantum advantage or a general limitation of QAOA. The product-state prior and noiseless execution distinguish classical initialization from quantum circuit evolution; matched-circuit noiseless predictions and archived hardware measurements expose execution-dependent losses without assigning them to an unmeasured physical noise source; and exact enumeration, uniform feasible sampling, greedy search and simulated annealing test whether increased validity translates into preferential sampling of high-scoring feasible assignments. The exactly enumerable feasible spaces are useful for benchmark validation because the true optimum is known, but their small size also limits inference about asymptotic scaling.
+
+\section{Methods}
 \subsection{Source data and instance construction}
 We use the AstraZeneca--Sanger Drug Combination DREAM dataset to construct optimization problems whose coefficients come from experimental drug responses \citep{menden2019}. In the original screen, researchers exposed laboratory-grown cancer cells to individual anticancer compounds and pairs of compounds at different concentrations, then measured cell viability. The dataset's single-agent dose-response parameters describe how viability changes with concentration. Its pairwise synergy scores describe interactions between compounds. We use these two types of measurement to construct the individual-compound and pair-interaction contributions to the model score.
 
@@ -75,15 +83,17 @@ The hardware-associated problems offer three to seven candidate compounds and tw
 \subsection{Dose-assignment representation and score}
 For $n$ compounds and $D$ nonzero dose choices, $q=nD$ binary variables encode the assignment. Compound indices $i,j$ run from 1 to $n$ and dose indices $d,e$ from 1 to $D$. The variable $x_{id}\in\{0,1\}$ selects compound $i$ at dose $d$; $x$ denotes the complete assignment. Each compound has $D$ bits: an all-zero block means absence, one active bit selects a dose, and multiple active bits are invalid. Feasible assignments select two or three compounds, one dose per selected compound and at least two mechanism classes. Each included compound has a distinct class label, so the size constraint also satisfies the class requirement. The model includes no exposure cap or clinical safety constraint.
 
-We maximize the scalar objective $f(x)$, the model score of assignment $x$. The coefficient $h_{id}$ describes the individual effect of compound $i$ at dose $d$, $t_{id}$ is its dose-based penalty proxy, and $\lambda$ weights that proxy. The coefficient $J_{id,je}$ describes the interaction between compound $i$ at dose $d$ and compound $j$ at dose $e$. The score is
+We maximize the scalar computational surrogate $f(x)$, the model score of assignment $x$; throughout this study $f(x)$ serves strictly as a numerical benchmark objective and not as a clinically validated measure of therapeutic benefit. The coefficient $h_{id}$ describes the individual effect of compound $i$ at dose $d$, $t_{id}$ is its dose-based penalty proxy, and $\lambda$ weights that proxy. The coefficient $J_{id,je}$ describes the interaction between compound $i$ at dose $d$ and compound $j$ at dose $e$. The score is
 \begin{equation}
  f(x)=\sum_{i,d}(h_{id}-\lambda t_{id})x_{id}
        +\sum_{i<j}\sum_{d,e}J_{id,je}x_{id}x_{je},\qquad\lambda=0.6.
  \label{eq:score}
 \end{equation}
-The first sum covers compound-dose choices. The restriction $i<j$ counts each pair once; $d$ and $e$ cover its doses. The coefficient $h_{id}$ estimates inhibition by compound $i$ at dose $d$ from a fitted Hill viability curve. Doses are fractions of each compound's maximum tested concentration: $(0.1,1)$ or $(0.1,0.32,1)$ in the original series, with archived five-level grids for larger instances. The interaction $J_{id,je}$ scales the measured synergy of compounds $i$ and $j$ by their dose fractions. This assumed dose dependence is not fitted to a measured response surface. Three-compound scores combine three individual effects and three pair interactions.
+The first sum covers compound-dose choices. The restriction $i<j$ counts each pair once; $d$ and $e$ cover its doses. The coefficient $h_{id}$ estimates inhibition by compound $i$ at dose $d$ from a fitted Hill viability curve. Doses are fractions of each compound's maximum tested concentration: $(0.1,1)$ or $(0.1,0.32,1)$ in the original series, with archived five-level grids for larger instances. The interaction $J_{id,je}=(s_{ij}/100)c_d c_e$ scales the measured pairwise synergy $s_{ij}$ of compounds $i$ and $j$ by their dose fractions $c_d$ and $c_e$. This assumed bilinear dose dependence is inferred rather than fitted to a directly measured multidrug response surface. Three-compound scores combine three individual effects and three pair interactions.
 
-The term $t_{id}$ is a dose-based proxy weighted by mechanism class, and $\lambda=0.6$ sets its contribution to the score. It is not a measured toxicity value. We retain this weight and the archived coefficients to analyze the models used in the hardware runs, and test other weights separately. The value 0.6 is an archived modeling choice, not a clinically calibrated trade-off.
+The term $t_{id}=w_i c_d$ is a dose-based proxy weighted by an illustrative mechanism-class weight $w_i$, and $\lambda=0.6$ sets its contribution to the score. It is not a measured toxicity value. We retain this weight and the archived coefficients to analyze the models used in the hardware runs, and test other weights separately. The value 0.6 is an archived modeling choice, not a clinically calibrated trade-off.
+
+As a concrete worked example, consider the unique optimum of the 6-qubit ($D=2$, bitstring \texttt{010101}) and 9-qubit ($D=3$, bitstring \texttt{001001001}) CAMA-1 reference models at $\lambda=0.6$: selecting AKT\_1, MTOR\_1, and PIK3CB\_PIK3CD each at maximum normalized concentration $c_d=1.0$. Evaluating median QA-passing Hill parameters $v_i(c)=E_{\infty,i}+(100-E_{\infty,i})/[1+(c/IC_{50,i})^{H_i}]$ at $c=1.0$ yields $h_{id}=[100-v_i(1.0)]/100$: AKT\_1 ($IC_{50}=0.4861$, $H=1.5847$, $E_\infty=4.6808$) gives $0.722771$; MTOR\_1 ($0.4300$, $1.6663$, $8.6484$) gives $0.733702$; and PIK3CB\_PIK3CD ($0.1831$, $1.2265$, $15.4360$) gives $0.751891$, summing to $\sum h=2.208364$. The archived mean pairwise synergy scores $s_{ij}$ are $47.60$ for (AKT\_1, MTOR\_1), $79.40$ for (AKT\_1, PIK3CB\_PIK3CD), and $21.10$ for (MTOR\_1, PIK3CB\_PIK3CD); multiplying by $c_d c_e / 100$ at $c_d=c_e=1.0$ yields $J=0.476000$, $0.794000$, and $0.211000$, summing to $\sum J=1.481000$ (at lower doses, e.g., $c_d=0.32$ and $c_e=1.0$, the same pair scales by $0.32$). With class weights $w_i=(1.0,1.0,1.2)$, the dose-penalty proxy is $\sum t=1.0+1.0+1.2=3.200000$. Combining all terms gives $f(x)=2.208364+1.481000-0.6(3.200000)=1.769364$, matching the archived exact optimum.
 
 For larger instances, we construct the two- and three-compound assignments directly and separately decode every observed binary string. This avoids storing all $2^q$ possible binary states. Since every compound has a distinct mechanism class, the number of feasible assignments is
 \begin{equation}
@@ -93,7 +103,7 @@ For larger instances, we construct the two- and three-compound assignments direc
 Here, $|\Fset|$ is the number of feasible assignments, and $\binom{n}{k}$ counts the ways to choose $k$ distinct compounds from $n$. The first term counts all two-compound selections and their dose choices; the second counts all three-compound selections and their dose choices. The original six instances contain 20--360 feasible assignments. The expanded set reaches 4,900 at 35 qubits. We find each exact optimum by evaluating Equation~\ref{eq:score} for every feasible assignment.
 
 \subsection{Quantum hardware and execution}
-We analyze IonQ Forte-1 trapped-ion circuits executed through Amazon Braket. Forte stores qubits in ions, uses laser-driven operations and supports interactions between any qubit pair \citep{chen2024}. This connectivity accommodates the cost Hamiltonian's pairwise score and penalty terms without nearest-neighbor restrictions; connectivity does not imply simultaneous pair operations. The experiments use 6--35 qubits, one per compound-dose choice. Submitted programs contain single-qubit rotations and controlled-NOT (CNOT) gates, with 30--1,190 CNOTs. Native compiled gate counts are unavailable.
+We analyze archived IonQ Forte-1 trapped-ion circuits executed through Amazon Braket. All hardware data in this study come from this single processor, so hardware-specific observations should not be generalized to trapped-ion platforms as a class. Forte stores qubits in ions, uses laser-driven operations and supports interactions between any qubit pair \citep{chen2024}. This connectivity accommodates the cost Hamiltonian's pairwise score and penalty terms without nearest-neighbor restrictions; connectivity does not imply simultaneous pair operations. The experiments use 6--35 qubits, one per compound-dose choice. Submitted OpenQASM programs contain single-qubit rotations and controlled-NOT (CNOT) gates, with $q(q-1)$ submitted CNOTs (30--1,190), 75--1,960 total submitted gates, and exact as-soon-as-possible (ASAP) submitted circuit depth $6q-4$ (32--206). These are submitted logical counts, distinct from device-native IonQ Forte-1 gate counts: in all 25 archived Braket task JSON files, \texttt{ionqMetadata.compiledProgram} is empty and per-task calibration snapshots were not persisted, so device-native gate counts, native depths and calibration parameters are unavailable.
 
 A shot is one execution and measurement of a circuit. Each shot returns a binary string that we decode into compound and dose choices. We analyze 25 hardware executions of 18 distinct circuits representing 14 optimization instances. Twenty-four executions contain 200 shots and one contains 500, giving 5,300 measurements in total. We keep repeated executions of identical circuits separate, with six 6--15-qubit circuits forming the original reference series (Table~\ref{tab:hardware}); the additional instances reach 35 qubits (Table~\ref{tab:expanded}). We compare each execution with classical controls and noiseless calculations of the same submitted circuit. Circuit details and task identifiers are provided in the supplement.
 
@@ -113,7 +123,9 @@ The product $\prod_v$ covers all qubits. The angle $\theta_v$ sets bit probabili
 \end{equation}
 In Equation~\ref{eq:circuit}, $|\psi\rangle$ is the output state. The Pauli-$Z$ operator $Z_v$ has eigenvalues +1 and -1 for bits zero and one. Coefficients $a_v$ and $b_{vw}$ encode score and penalty terms; $v<w$ counts pairs once. Angles $\gamma$ and $\beta$ control cost and mixing, while $\theta_v$ fixes initialization. $R_z$ rotates about $z$, $\exp$ denotes the operator exponential, and $i$ is imaginary with $i^2=-1$. Products act right to left; angles are in radians. We recover coefficients and angles from archived scripts and check the submitted programs. Local rotations implement mixing; CNOT--$R_z$--CNOT blocks implement pairwise cost interactions. There is no XY exchange mixer, and feasibility is not preserved by construction.
 
-We retain the parameters used in the archived hardware executions. For the original six circuits, we compare a NumPy gate-by-gate simulator and an independent calculation of Equation~\ref{eq:circuit} with PennyLane. We extend the latter calculation to four circuits using 18--25 qubits. To reduce memory demands, we calculate phases in chunks and update pairs of amplitudes in place. At each of these widths, the repeated hardware tasks use the same circuit.
+We retain the parameters used in the archived hardware executions. Across all archived circuits, warm-start bit probabilities $c_v$ were computed deterministically from standardized single-compound linear terms $l_v=h_v-0.6t_v$ via logistic weights scaled to expected cardinality 2.5 and clipped to $[0.001,0.999]$, giving $\theta_v=2\arcsin\sqrt{c_v}$; constraint penalties used $P=3[\max_v|l_v|+\max_v\sum_w|J_{vw}|+10^{-6}]$ multiplying $(S-2)(S-3)+\sum_i S_i(S_i-1)$ (Supplement Section~5). QAOA angles $(\gamma,\beta)$ for the six original July~3 circuits (6--15 qubits) were pre-optimized offline on a statevector simulator using 60 Adam updates (learning rate 0.1, seed 0); the July~11 simulator-tuned circuits (6--21 qubits, including 20-qubit $D=5$) were likewise tuned offline on a statevector simulator (per-step July~11 trajectories are unarchived), whereas the 25-, 30- and 35-qubit $D=5$ circuits reused the 20-qubit angle pair $(\gamma,\beta)=(0.119851,0.019247)$ via parameter transfer with zero per-instance optimization updates. Table~\ref{tab:circuit_map} maps all 18 distinct circuits and 25 hardware tasks, identifying identical-circuit repeats, submitted CNOT counts and ASAP depths, shot counts, parameter-selection sources, and the 12 circuits entering the headline optimum-recovery comparison (the six original July~3 circuits plus the six larger-width circuits from 18 to 35 qubits).
+
+For the original six circuits, we compare a NumPy gate-by-gate simulator and an independent calculation of Equation~\ref{eq:circuit} with PennyLane. We extend the latter calculation to four circuits using 18--25 qubits. To reduce memory demands, we calculate phases in chunks and update pairs of amplitudes in place. At each of these widths, the repeated hardware tasks use the same circuit.
 
 We calculate full statevectors at 30 and 35 qubits on a Pawsey node using single-precision complex amplitudes, Gray-code initialization (successive states differ by one bit) and parallel local mixers. At 25 qubits, feasible probability differs from double precision by less than $10^{-7}$. The implementation reproduces all six original distributions and preserves the recorded qubit order, with q[0] as the first outcome bit. Precision checks, memory requirements and transferred parameters are given in the supplement.
 
@@ -122,7 +134,7 @@ We compare the quantum results with several classical controls. Uniform sampling
 
 Uniform feasible sampling gives every valid assignment the same probability without evaluating its score. To sample this way, we first choose a combination size $m\in\{2,3\}$ with probability proportional to $\binom{n}{m}D^m$, then choose a compound subset and its doses uniformly. Every output is valid. We also use exhaustive enumeration as an exact solver, evaluating the score once for every feasible assignment.
 
-For each distribution, we calculate the probability $P_{\Fset}$ of a valid assignment and the probability $P_\star$ of any assignment with the globally best feasible score. When these probabilities are known analytically, the probability of obtaining at least one optimum in $B$ independent draws is
+For each distribution, we calculate the probability $P_{\Fset}$ of a valid assignment (feasibility), the unconditional per-shot probability $P_\star$ of any assignment with the globally best feasible score (unconditional optimum recovery), and the conditional optimum probability among feasible outputs, $P(\text{optimum}\mid\Fset)=P_\star/P_{\Fset}$ (with hardware estimates computed as optimal shots divided by feasible shots, reported alongside the feasible-shot denominator). Throughout the manuscript, we reserve ``feasibility gain'' for an increase in $P_{\Fset}$ over a named baseline, specify the comparator whenever stating an ``improvement,'' and reserve ``hardware advantage'' for demonstrated end-to-end advantage (not established here). When these probabilities are known analytically, the probability of obtaining at least one optimum in $B$ independent draws is
 \begin{equation}
  P_{\mathrm{hit}}(B)=1-(1-P_\star)^B,\qquad B=200.
  \label{eq:budget}
@@ -133,9 +145,9 @@ We check the recorded hardware probabilities by multiplying each one by its task
 
 To compare the quality of valid outputs, we rescale scores to $u(x)=[f(x)-f_{\min}]/[f_\star-f_{\min}]$, where $f_{\min}$ and $f_\star$ are the worst and best scores over $\Fset$. Thus, zero is the worst feasible score and one is the optimum. We report the mean $u$ among valid hardware shots and the best-sample gap $1-\max u$, where the maximum is over valid outputs in the observed batch. This gap measures how far the best observed score falls below the optimum as a fraction of the feasible score range. Invalid outputs are counted separately through feasibility. These summaries describe the observed batch.
 
-Greedy search starts empty and adds the best compound-dose choice until two compounds are selected. It then chooses the best improving feasible dose change, addition, deletion or compound swap. Scores are cached. Search stops at 200 unique evaluations, including partial construction states, or when no neighbor improves the score. This cap matches the classical search budgets, without equating their runtime or cost to 200 quantum shots. We compare the final result with the exact optimum after search.
+Greedy search starts empty (1 evaluation) and constructively adds the best compound-dose choice across all $nD$ single-drug candidates and $(n-1)D$ second-drug candidates to form a feasible two-compound seed, using $1+(2n-1)D$ initialization evaluations (for example, 11 at 6 qubits and 66 at 35 qubits) inside the 200-evaluation cache. It then uses the remaining budget up to 200 unique evaluations to choose the best improving feasible dose change, addition, deletion or compound swap, stopping when no neighbor improves the score. This cap matches the classical search budgets, without equating their runtime or cost to 200 quantum shots \citep{lubinski2024}. We compare the final result with the exact optimum after search.
 
-Simulated annealing starts from a random feasible assignment and uses the same neighborhood. Geometric cooling reduces acceptance of worse scores over time. Each run uses at most 200 unique evaluations, with seeds 0--99 providing 100 runs under a fixed experimental budget. We report the optimum-recovery fraction and median evaluations to first hit among successful runs. The supplement specifies the proposal limit and temperature schedule.
+Simulated annealing starts from a random feasible assignment (1 initialization evaluation in the 200-evaluation cache) and uses up to 199 additional unique evaluations across the same neighborhood during Metropolis search. Geometric cooling reduces acceptance of worse scores over time. Each run uses at most 200 unique evaluations, with seeds 0--99 providing 100 runs under a fixed experimental budget. We report the optimum-recovery fraction and median evaluations to first hit among successful runs. The supplement specifies the proposal limit and temperature schedule. Uniform feasible sampling uses zero objective evaluations during sampling (scores are evaluated only post hoc), whereas exact enumeration evaluates all $|\Fset|$ feasible assignments once.
 
 We retain the archived score weight $\lambda=0.6$ for the main comparisons and test weights from 0.3 to 0.9 in steps of 0.15. At each weight, we recompute the exact optima, rescore the fixed sampling distributions, and rerun both classical searches. The hardware-associated models keep their optima and the rankings of the sampling controls across this range, while rankings change when QAOA is retrained for the additional panels (Supplementary Table~S9).
 
@@ -146,20 +158,57 @@ For the additional simulations, we select four distinct four-compound panels fro
 
 We extend this procedure to all 35 CAMA-1 panels, four 647-V panels selected by measurement coverage, and the original four panels at other score weights. The supplement gives membership, selection rules and results. The repository records code, coefficients, frozen membership, seeds, final parameters, environments and hashes. Training histories are archived for the original four-panel experiment; expanded runs retain initializations and final results. Numerical reproducibility allows for platform-dependent optimization trajectories. Hardware analyses use saved outcomes.
 
+\subsection{Code availability}
+The processed model coefficients, archived hardware outputs, frozen experiment designs, completed simulation and classical baseline results, analysis scripts, and source files are available at \url{https://github.com/itsShrizon/warm-start-qaoa-drug-response-reproducibility} (release v1.3.0) and archived via Zenodo upon release. The repository includes reproduction commands, software requirements, and file hashes.
+
+OpenAI ChatGPT (GPT-5.6 Sol; OpenAI) was used during manuscript preparation for language. The authors reviewed and revised all AI-assisted text and take responsibility for the final manuscript. Generative AI was not used to generate, alter or analyse the study data, hardware measurements, numerical results or figures.
+
 \section{Results}
 \subsection{Original six-task reference: feasibility}
 Hardware produces valid assignments more often than uniformly random binary strings in every original reference instance. Hardware feasibility ranges from 29.5\% to 88.0\%, compared with 1.10--31.25\% for random binary strings. The submitted circuits contain 30--210 CNOT gates (Table~\ref{tab:hardware}).
+
+\begin{table}[htbp]
+\caption{Hardware results for the original six-task series. Each instance has 200 shots. $q$: qubits; $n$: compounds; $D$: nonzero dose choices; CX and Depth: submitted OpenQASM CNOT gates and ASAP circuit depth; $|\Fset|$: number of feasible assignments, counted exactly. Parentheses show pointwise 95\% Wilson confidence intervals. Opt.\ counts globally optimal outputs; $P_\star$ is the unconditional optimum percentage across all 200 shots; $P(\star\mid\Fset)$ is the conditional optimum percentage among feasible shots (denominator in Valid shots). SA gives the percentage of 100 simulated-annealing runs that reach the optimum within 200 unique score evaluations.}
+\label{tab:hardware}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{rrrrrrrlrrrr}
+\toprule
+$q$ & $n$ & $D$ & CX & Depth & $|\Fset|$ & Valid shots & Valid \% (95\% CI) & Opt. & $P_\star$ (\%) & $P(\star\mid\Fset)$ (\%) & SA (\%)\\
+\midrule
+\TableOneRows
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
 
 The largest relative gain arises where very few binary strings represent valid assignments. At 15 qubits, only 1.10\% of binary strings are feasible. Hardware improves on that probability by a factor of 59.2, yet more than a third of its outputs are still invalid. Uniform feasible sampling produces a valid assignment on every draw (Figure~\ref{fig:feasibility}A).
 
 Hardware also exceeds the warm-start-only control in five of the six cases. The exception is the 12-qubit circuit, where the ideal circuit already lowers feasibility from the prior's 32.51\% to 31.18\%. Across the reference circuits, ideal feasibility ranges from 31.18\% to 89.96\%, while the prior ranges from 31.68\% to 62.42\% (Supplementary Table~S1).
 
+\begin{figure}[htbp]
+\centering
+\altfigure{figures/figure1.pdf}{Panel A compares feasibility for the original six circuits. Panel B compares individual hardware executions, initial product distributions and ideal circuits through 35 qubits with 4,900 feasible assignments. The last two ideal values are 33.39 and 35.85 percent, compared with hardware values of 6.5 and 3.5 percent. Uniform feasible sampling is always valid.}{\textwidth}
+\caption{Feasibility compared with classical controls and noiseless circuit predictions. \textbf{(A)} The original six circuits. \textbf{(B)} The larger circuits, with individual hardware executions offset horizontally and feasible-set sizes shown below the qubit counts. Hardware error bars are pointwise 95\% Wilson confidence intervals. Other series show numerically calculated probabilities; repeated tasks share one ideal-circuit reference. Connecting lines help distinguish the series and do not establish a scaling law.}
+\label{fig:feasibility}
+\end{figure}
+\FloatBarrier
+
 \subsection{Optimum recovery in the reference subset}
 Hardware finds an optimum in only two of the six reference batches. Independent enumeration identifies the same unique optimum in all six models: the same three compounds at their highest encoded dose, with a model score of approximately $1.769$. Hardware returns this assignment five times at 6 qubits and five times at 8 qubits, and never in the other four batches. For a batch with no observed optimum, the Wilson interval still has an upper endpoint of approximately 1.88\% for the per-shot probability. Observing zero successes therefore does not establish that success is impossible (Table~\ref{tab:hardware}).
 
-The 15-qubit batch shows how feasibility and optimum recovery can differ. It contains 130 valid outputs and no optimum. The ideal circuit's per-shot optimum probability is 0.247\%, compared with 0.144\% for the prior and 0.278\% for uniform feasible sampling. Over 200 independent draws, these probabilities give calculated success rates of 39.0\%, 25.0\%, and 42.7\%, respectively. Uniform sampling of all binary strings gives a success rate of only 0.61\% (Figure~\ref{fig:optimum}).
+The 15-qubit batch shows how feasibility, conditional optimum probability and unconditional optimum recovery can differ. It contains 130 valid outputs and no optimum. The ideal circuit's unconditional per-shot optimum probability is 0.247\% ($P(\text{optimum}\mid\Fset)=0.359\%$), compared with 0.144\% ($0.413\%$ conditional) for the prior and 0.278\% for uniform feasible sampling. Thus, although ideal QAOA exceeds uniform feasible sampling conditionally among valid draws at 15 qubits, 31.3\% infeasible ideal outputs keep its unconditional per-shot recovery below uniform feasible sampling, and the conditional enrichment originates from the classical warm-start prior. Over 200 independent draws, these probabilities give calculated hit rates of 39.0\%, 25.0\%, and 42.7\%, respectively, making zero observed hardware optima statistically plausible even under the ideal circuit. Uniform sampling of all binary strings gives a success rate of only 0.61\% (Figure~\ref{fig:optimum}; Supplementary Tables~S2 and S12).
 
-Ideal QAOA improves optimum probability over initialization in every original reference circuit, but exceeds uniform feasible sampling only at 8 and 10 qubits. At 10 qubits, the ideal circuit predicts a 94.0\% chance of finding an optimum within 200 draws, while hardware finds none. A later hardware execution uses different parameters, so it cannot resolve the discrepancy for the original circuit (Figure~\ref{fig:optimum}; Supplementary Table~S2).
+Ideal QAOA improves unconditional optimum probability over initialization in every original reference circuit, but exceeds uniform feasible sampling unconditionally only at 8 and 10 qubits (and conditionally also at 15 qubits). Interpreting zero-optimum batches against matched noiseless predictions separates expected low-probability misses (9 qubits: 16.9\% ideal 200-shot hit chance; 12 qubits: 31.9\%; 15 qubits: 39.0\%) from a genuine discrepancy at 10 qubits, where the July~3 ideal circuit predicts a 94.0\% chance of finding an optimum within 200 draws while hardware finds none (despite 141/200 feasible shots). A later July~11 hardware execution at 10 qubits uses different parameters (94.2\% ideal hit chance) and recovers 4/200 optima ($P(\text{optimum}\mid\Fset)=2.88\%$ over 139 feasible shots), so it cannot resolve the discrepancy for the original circuit (Figure~\ref{fig:optimum}; Supplementary Tables~S2 and S12).
+
+\begin{figure}[htbp]
+\centering
+\altfigure{figures/figure2.pdf}{Panel A shows exact optimum probabilities and hardware counts with uncertainty. In the original six-task subset, hardware observes an optimum only at six and eight qubits. Panel B shows calculated 200-draw optimum recovery for the analytic controls. At 15 qubits the rates are 42.7 percent for uniform feasible sampling, 39.0 percent for ideal QAOA, and 25.0 percent for the initial product distribution.}{\textwidth}
+\caption{Optimum recovery compared with the sampling controls. \textbf{(A)} Per-shot optimum probability. Hardware error bars are pointwise 95\% Wilson confidence intervals, including an upper bound when no optimum is observed. Markers are offset slightly for visibility. \textbf{(B)} Calculated probability of finding at least one optimum in 200 independent samples from the three analytic distributions, using Equation~\ref{eq:budget}. These calculations assume independent draws.}
+\label{fig:optimum}
+\end{figure}
+\FloatBarrier
 
 \subsection{Solution quality and a constructive search baseline}
 Greedy local search finds the exact optimum for all six reference instances within 21--81 unique score evaluations. For hardware, the gap between the best observed score and the optimum ranges from zero to 39.5\% of the feasible score range. The four batches that miss the optimum have gaps of 18.8--39.5\% (Supplementary Table~S4 and Figure~S1).
@@ -175,41 +224,77 @@ At 18, 21 and 25 qubits, hardware feasibility is below the prediction for the sa
 
 At all four of these settings, ideal QAOA improves optimum probability over initialization, but exceeds uniform feasible sampling only at 18 and 21 qubits. Ideal optimum probability ranges from 0.0239\% to 0.1666\%. Among valid outputs, mean normalized quality is 39.0--51.0\% ideally and 37.7--50.0\% on hardware. These means exclude invalid outputs (Supplementary Tables~S6--S7).
 
-The two widest circuits combine weak ideal optimization with a further loss of feasibility on hardware. At 30 qubits, with 2,875 feasible assignments, ideal feasibility is 33.39\%, close to the prior's 33.64\%. Hardware returns only 13 valid outputs in 200 shots. At 35 qubits, with 4,900 feasible assignments, ideal feasibility is 35.85\%, close to the prior's 35.75\%, while hardware returns 7 valid outputs in 200 shots. The latter batch has a Wilson interval of 1.7--7.0\% for feasibility and a best-sample normalized gap of 40.4\%. Both ideal optimum probabilities fall below uniform feasible sampling. At 35 qubits, the ideal optimum probability of 0.01197\% also falls below the prior's 0.01217\% (Figure~\ref{fig:feasibility}B; Supplementary Tables~S6--S7).
+The two widest circuits illustrate both the role of conditional optimum probability and the need to interpret zero-optimum batches against matched noiseless predictions. At 30 qubits, with 2,875 feasible assignments, ideal feasibility is 33.39\% (close to the prior's 33.64\%), ideal unconditional $P_\star$ is 0.0174\% (conditional $P(\text{optimum}\mid\Fset)=0.0522\%$ versus $0.0348\%$ for uniform feasible sampling), and the ideal 200-shot hit probability is only 3.42\%; hardware returns 13 valid outputs in 200 shots (6.5\%) and zero optima. At 35 qubits, with 4,900 feasible assignments, ideal feasibility is 35.85\% (close to the prior's 35.75\%) and ideal conditional optimum probability is 0.0334\% (prior 0.0341\%) versus 0.0204\% for uniform feasible sampling, yet 64.15\% infeasible ideal draws pull ideal unconditional $P_\star$ down to 0.01197\% (below both uniform feasible sampling and the prior's 0.01217\%). That ideal per-shot probability implies only a 2.37\% chance of observing an optimum in 200 independent shots, so zero observed hardware optima is unsurprising under the ideal model; the clearer hardware discrepancy is instead in feasibility, with 7 valid outputs in 200 shots (3.5\%, 95\% Wilson interval 1.7--7.0\%) versus 35.85\% ideally and a best-sample normalized gap of 40.4\% (Figure~\ref{fig:feasibility}B; Supplementary Tables~S6--S7).
+
+\begin{table}[htbp]
+\caption{Results from the 19 additional hardware tasks. Task creation dates and times are shown in UTC in 2026. $q$: qubits; $n$: compounds; $D$: nonzero dose choices; Valid/$N$: feasible shots out of total shots $N$. Valid-output percentages include pointwise 95\% Wilson confidence intervals. Opt.\ counts observed globally optimal outputs; $P_\star$ is the unconditional optimum percentage across all $N$ shots; $P(\star\mid\Fset)$ is the conditional optimum percentage among feasible shots. Rows for the same instance represent separate completed tasks.}
+\label{tab:expanded}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{rrrlrlrrr}
+\toprule
+$q$ & $n$ & $D$ & UTC date/time & Valid/$N$ & Valid \% (95\% CI) & Opt. & $P_\star$ (\%) & $P(\star\mid\Fset)$ (\%)\\
+\midrule
+\RecoveredRows
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\begin{table}[htbp]
+\caption{Mapping of all 18 distinct submitted circuits across the 25 archived IonQ Forte-1 hardware tasks. SHA: first 8 hex characters of the circuit SHA-256 hash; $q(n,D)$: qubits, compounds and dose levels; Subm.\ CX and Depth: submitted OpenQASM CNOT count $q(q-1)$ and ASAP circuit depth $6q-4$ (device-native compiled programs are unavailable in 25/25 archived task records); Tasks (shots): number of identical-circuit hardware executions and shot counts; Headline~12: membership in the 12-circuit reference optimum-recovery comparison; Param.\ selection: offline statevector tuning or parameter transfer.}
+\label{tab:circuit_map}
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrlll}
+\toprule
+SHA & $q\,(n,D)$ & Subm.\ CX & Depth & Tasks (shots) & Headline~12 & Param.\ selection\\
+\midrule
+\CircuitMapRows
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
 
 \subsection{Results for the additional panels}
 Ideal QAOA improves optimum probability over both sampling controls in every run of the original four-panel simulation. Each panel has 162 feasible assignments and a different unique optimum. Across the 12 panel-and-seed combinations, ideal optimum probability is 2.23--3.43\%, compared with 1.26--1.48\% for initialization and 0.617\% for uniform feasible sampling. Greedy search solves each panel in 36--50 evaluations (Supplementary Table~S3).
 
-The expanded panel study shows that this gain depends on the model. Ideal QAOA exceeds uniform feasible sampling for all three seeds in 28 of 35 CAMA-1 panels, or 80\%, and in none of the four 647-V panels. Greedy search solves all CAMA-1 panels and three of four 647-V panels, or 75\%. Simulated annealing solves every panel for all 100 seeds (Supplementary Table~S11 and Figure~S3).
+The expanded panel study shows that this gain depends on the model coefficients and compound membership, although because these subsets share underlying compound measurements they are not statistically independent biological replicates. Ideal QAOA exceeds uniform feasible sampling for all three seeds in 28 of 35 CAMA-1 panels, or 80\%, and in none of the four 647-V panels. Greedy search solves all CAMA-1 panels and three of four 647-V panels, or 75\%. Simulated annealing solves every panel for all 100 seeds (Supplementary Table~S11 and Figure~S3).
 
 Changing the score weight leaves the archived sampling comparisons unchanged but affects retrained QAOA and classical search. All 14 hardware-associated models retain their respective optima across the weight sweep. Greedy search recovers the optimum in 61 of 70 model-and-weight combinations. Across the original four panels and five weights, retrained QAOA exceeds uniform feasible sampling in 52 of 60 runs and its initial product distribution in 59 of 60 (Supplementary Table~S9).
 
 \subsection{Feasibility-preserving mixer results}
-The Grover mixer keeps every output feasible and improves optimum probability over uniform feasible sampling in every tested run. Across the six original instances and four original panels, optimum probability ranges from 1.17\% to 27.24\%. It exceeds the archived penalty-QAOA probability on all six reference instances, but falls below the trained penalty-QAOA probability on all four panels. Here, penalty-QAOA refers to the circuits that encode constraints through cost penalties. Greedy search solves all ten models (Supplementary Table~S10).
+In noiseless simulation, the complete Grover-mixer configuration (uniform feasible initialization, unpenalized cost, fresh training, and Grover diffusion mixer) keeps every output feasible ($P(\text{optimum}\mid\Fset)=P_\star$) and improves optimum probability over uniform feasible sampling in every tested run. Across the six original instances and four original panels, optimum probability ranges from 1.17\% to 27.24\%. This complete configuration exceeds the archived penalty-QAOA probability on all six reference instances, but falls below the trained penalty-QAOA probability on all four panels. Here, penalty-QAOA refers to the circuits that encode constraints through cost penalties. Because multiple components change simultaneously and feasible-state preparation cost is not modeled, these simulation-only results reflect the complete tested configuration rather than the mixer alone. Greedy search solves all ten models (Supplementary Table~S10).
 
 \section{Discussion}
-Ideal QAOA improves optimum probability over initialization in eleven of twelve reference circuits, but exceeds uniform feasible sampling in only four.
+The central contribution of this study is a systematic benchmarking methodology showing that feasibility, conditional optimum probability and unconditional optimum recovery must be evaluated separately. Across the twelve headline reference circuits, ideal QAOA increases unconditional optimum probability relative to the warm-start prior in eleven of twelve circuits, exceeds uniform feasible sampling in conditional optimum probability $P(\text{optimum}\mid\Fset)$ in eight of twelve, yet exceeds uniform feasible sampling in unconditional per-shot optimum probability in only four. Separating classical initialization from quantum circuit evolution clarifies why: the classical warm-start product distribution already supplies most of the conditional enrichment within the feasible subspace (for instance, 0.0341\% at 35 qubits versus 0.0334\% for ideal QAOA and 0.0204\% for uniform feasible sampling), while the one-layer QAOA circuit primarily raises feasibility $P_{\Fset}$—yet infeasible draws still dilute unconditional per-shot recovery below uniform feasible sampling on eight of twelve circuits. A feasibility gain over random binary strings, or an improvement over initialization alone, is therefore insufficient evidence of an effective optimizer.
 
-Explaining hardware feasibility losses requires state-preparation controls, calibration records and native compiled circuits.
+This distinction is especially important for constrained binary encodings and aligns with broader application-oriented QAOA benchmarks showing strong sensitivity to Ising formulation, circuit depth, parameter initialization and classical optimization \citep{azad2023}. Uniform binary sampling spends most measurements on invalid assignments when the feasible set occupies a small fraction of the encoded space. A method can substantially increase the rate of valid outputs without discriminating effectively among those valid outputs. At 15 qubits, hardware returned 130 valid assignments in 200 shots but no optimum, while the corresponding ideal circuit also remained below uniform feasible sampling in unconditional optimum probability despite exceeding it conditionally. These findings motivate reporting valid-output probability, conditional optimum probability, conditional solution quality and unconditional optimum probability together, with the baseline distribution stated explicitly.
 
-Compound membership, dose grids and circuit parameters vary with width, preventing attribution of performance differences to qubit count alone. Pointwise Wilson intervals assume independent shots within an execution and exclude variation between runs. A single outcome distribution does not establish the success rate of future hardware batches. Score-evaluation counts exclude quantum training and execution costs, so they cannot establish an end-to-end runtime comparison.
+The paired noiseless and hardware results provide a second distinction: a circuit may underperform even ideally, and hardware can introduce an additional loss relative to the same ideal circuit, so zero-optimum hardware batches must be interpreted against their matched ideal batch hit probabilities. At 35 qubits, zero observed hardware optima in 200 shots is unsurprising under the ideal circuit (2.37\% hit chance); the clearer hardware discrepancy is in feasibility, where hardware returned seven valid outputs in 200 shots (3.5\%) versus 35.85\% ideally. Conversely, at 10 qubits on July~3, hardware returned zero optima despite 141/200 feasible shots and a 94.0\% ideal hit probability. Because all hardware runs come from a single processor and the archived Braket records contain empty \texttt{ionqMetadata.compiledProgram} fields and no calibration snapshots, the physical origin of these gaps cannot be established conclusively. Gate errors, state preparation, calibration drift, compilation and readout could contribute, but attribution would require calibration records, native compiled circuits and targeted controls unavailable in this archive. Limited repeated executions also show that one observed batch should not be interpreted as a stable hardware success rate.
 
-We extend comparisons of feasibility and solution quality in trapped-ion optimization \citep{niroula2022} and of drug-combination models with classical annealing \citep{ramos2026}. Our prior uses model scores, so guarantees for warm starts from continuous relaxations do not automatically apply \citep{egger2021}. The Grover mixer preserves feasibility \citep{hadfield2019,bartschi2020}, but its optimum-probability gain over penalty-QAOA depends on the panel. The comparison also changes initialization and training and cannot isolate the mixer effect. We prepare the feasible state directly in simulation; its hardware preparation cost has not been assessed. Classical methods that use objective scores remain necessary controls \citep{koch2026}.
+The classical comparisons further constrain the practical interpretation. Greedy search reaches the optimum in all fourteen hardware-associated models within the stated 200-evaluation cap (including $1+(2n-1)D$ constructive initialization evaluations), and simulated annealing is also competitive (1 initialization evaluation plus up to 199 search evaluations), although its recovery fraction varies across instances. As emphasized in application-oriented quantum benchmarking frameworks \citep{lubinski2024}, this is not a runtime or resource-equivalent comparison: one classical objective evaluation is not equivalent to one quantum shot, and QAOA parameter selection, circuit compilation, queueing, state preparation and readout are not represented by the shot count. The comparison demonstrates the effectiveness of straightforward objective-guided classical baselines on these small, exactly checkable instances rather than establishing a universal classical computational advantage. Exact enumeration is used here as a benchmark reference, not as a proposed scalable solver.
 
-The 647-V panels show that CAMA-1 sampling gains do not transfer to every cell-line model. Overlapping panels are not independent biological replications, and the original six instances share one optimum. Scaling pairwise synergy by dose fractions extrapolates beyond the measurements used to construct the model. The class-weighted dose term does not measure toxicity. The score has not been validated against three-drug responses or treatment safety.
+The problem sizes are deliberately modest. The largest feasible set contains 4,900 assignments, even though the binary encoding reaches 35 qubits. This exact enumerability is a strength for validating optimum recovery because the global optimum is known for every model, but it prevents extrapolation to regimes where exact verification is infeasible. Likewise, comparisons across circuit widths simultaneously change compound membership, dose-grid size, feasible-set size and circuit parameters, so these data do not isolate an effect of qubit count alone. Pointwise Wilson intervals describe within-batch sampling uncertainty and do not capture between-run hardware variability.
+
+The panel studies also show that performance is instance dependent. After retraining, ideal QAOA exceeds uniform feasible sampling for all three tested seeds in 28 of 35 CAMA-1 panels, whereas none of the four selected 647-V panels shows the same pattern. Panel membership and the biological coefficient structure therefore matter. The overlapping CAMA-1 panels are not independent biological replicates, and the small selected 647-V set does not establish a population-level cell-line difference.
+
+The feasibility-preserving Grover configuration demonstrates in simulation that restricting evolution to valid assignments can maintain 100\% feasibility and raise optimum probability above uniform feasible sampling on the tested models. It is not a controlled mixer ablation, however, because initialization, cost representation and training also differ from the archived penalty-QAOA circuits; results must therefore be attributed to the complete configuration tested rather than the mixer alone. As established in theoretical analyses of jointly designed warm-start states and custom mixers \citep{tate2023}, initial-state structure and mixer design interact closely. Moreover, the feasible initial superposition was prepared directly in simulation without accounting for its hardware circuit depth, fidelity or resource cost, so this experiment serves strictly as a simulation-based reference rather than evidence of a hardware-efficient alternative.
+
+Finally, the drug-response models serve strictly as computational-surrogate optimization benchmarks rather than clinical measures of therapeutic benefit or treatment recommendations. Pairwise synergy is scaled by assumed dose fractions rather than fitted to a measured multidrug dose-response surface, and the class-weighted dose term is not a toxicity measurement. The objective has not been validated against three-drug outcomes, pharmacokinetics or treatment safety. An ``optimum'' in this manuscript therefore means only the highest-scoring assignment under the stated numerical surrogate. These biological-model limitations, the single-processor archived hardware dataset, the restricted instance sizes and the absence of end-to-end resource accounting bound the generality of the conclusions.
 
 \section{Conclusion}
-On these drug-response models, producing valid assignments more often than random binary strings did not reliably lead to finding the best assignment. Warm-start QAOA improved some sampling probabilities, and the results do not establish a computational advantage. Evaluation should report feasibility, optimum recovery, and classical search performance separately.
+In these exactly checkable computational-surrogate drug-response benchmarks, producing feasible assignments more often than random binary strings did not reliably translate into optimum recovery. Warm-start QAOA improved some sampling probabilities, but the results from one archived trapped-ion processor and small feasible spaces do not establish quantum computational advantage or a general limitation of QAOA; the principal contribution is a systematic benchmarking methodology that separates feasibility, conditional and unconditional optimum recovery, initialization versus circuit evolution, and objective-guided classical controls.
 
-Future work should test whether longer training changes the results, compare mixers under matched initialization and training conditions, and measure the hardware cost of preparing feasible states. Repeated hardware runs with calibration records would help explain execution shortfalls. Broader cell-line coverage and measured multidrug dose-response data are needed before extending the biological interpretation.
+Future work should compare mixers under matched initialization and training conditions \citep{tate2023}, include repeated hardware runs with calibration and native compilation records, and account for end-to-end computational resources across quantum and classical solvers \citep{lubinski2024}. Complementing native trapped-ion gate reporting (which captures immediate near-term NISQ execution overhead) with fault-tolerant Clifford+$T$ gate-mapping and resource-reporting workflows---such as the Qiskit-based Clifford+$T$ compilation and resource accounting flow demonstrated by Misra et al.~\citep{misra2026}---would further clarify logical scaling costs when moving beyond near-term hardware. Larger optimization instances, broader cell-line coverage and measured multidrug dose-response data are needed before extending either the computational or biological interpretation.
 
-\section*{Data availability statement}
-We obtained the drug-response data from the AstraZeneca--Sanger Drug Combination DREAM Challenge dataset \citep{menden2019}, subject to its access conditions. The processed model coefficients, archived hardware outputs, frozen experiment designs, completed simulation and classical baseline results, analysis scripts, and LaTeX sources are available at \url{https://github.com/itsShrizon/warm-start-qaoa-drug-response-reproducibility} (release v1.2.0). The repository includes reproduction commands, software requirements, and file hashes. Supplementary Tables~S1--S11 and Figures~S1--S3 provide the detailed methods and comparisons.
+\section*{Data availability}
+The source drug-response data are available from the AstraZeneca--Sanger Drug Combination DREAM Challenge \citep{menden2019} (\url{https://www.synapse.org/DrugCombinationChallenge}), subject to the dataset's access conditions. The processed model coefficients, archived hardware outputs used in this study, frozen experiment designs, completed simulation and classical-baseline results, analysis scripts and LaTeX sources are available in the public reproducibility repository at \url{https://github.com/itsShrizon/warm-start-qaoa-drug-response-reproducibility} (release v1.3.0). The repository includes reproduction commands, software requirements and file hashes. Supplementary Tables~S1--S12 and Figures~S1--S3 provide additional methodological and numerical detail.
 
 
 \section*{Author contributions}
 TH contributed to methodology, software development, formal analysis, data curation, visualization, and the original draft. RR contributed to conceptualization, methodology, project administration, supervision, funding acquisition, interpretation of results, and manuscript writing and editing. PDB contributed to methodology, validation, interpretation of results, and manuscript review and editing. AAIS contributed to interpretation of the drug-response model and its biological context, and to manuscript review and editing. NH contributed to interpretation of the study, critical review, and editing. PE contributed to high-performance and quantum computing methodology, computational resource support, technical validation, and manuscript review and editing. RS contributed to supervision, research direction, interpretation of the findings, and manuscript review and editing. BWS contributed to conceptualization, methodological guidance, supervision, interpretation of the quantum-computing results, and manuscript review and editing.
-% All authors read and approved the final manuscript.
+All authors read and approved the final manuscript.
 
 
 
@@ -217,58 +302,14 @@ TH contributed to methodology, software development, formal analysis, data curat
 The Pawsey Supercomputing Research Centre supported this work through computational resources allocated under the Setonix-Q Pilot Scheme, project NCMAS-2026-66, ``Closing the Causality Gap: A Computational Framework for Validating Allosteric Drug Mechanisms.'' The allocation provided access to Pawsey's Setonix high-performance computing infrastructure and quantum-enabled computing resources, including quantum processing resources through the Quantum Hub Portal and AWS Braket.
 
 
-\section*{Conflict of interest}
-The authors declare that they conducted the research without any commercial or financial relationships that could be considered a potential conflict of interest.
+\section*{Competing interests}
+PDB is affiliated with Cogninet AI. The authors declare no other competing interests.
 
 
 \section*{Acknowledgments}
-The authors have no additional acknowledgments.
+The authors acknowledge the Pawsey Supercomputing Research Centre for the computational resources described in the Funding statement and the AstraZeneca--Sanger Drug Combination DREAM Challenge for access to the source drug-response dataset.
 
-\bibliographystyle{Frontiers-Harvard}
+\bibliographystyle{naturemag}
 \bibliography{references}
 
-\clearpage
-\begin{table}[t]
-\caption{Hardware results for the original six-task series. Each instance has 200 shots. $q$: qubits; $n$: compounds; $D$: nonzero dose choices; CX: submitted CNOT gates; $|\Fset|$: number of feasible assignments, counted exactly. Parentheses show pointwise 95\% Wilson confidence intervals. The optimum column counts outputs with the globally best feasible score. SA gives the percentage of 100 simulated-annealing runs that reach the optimum within 200 unique score evaluations.}
-\label{tab:hardware}
-\centering
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{rrrrrrlrr}
-\toprule
-$q$ & $n$ & $D$ & CX & $|\Fset|$ & Valid shots & Valid \% (95\% CI) & Optimum & SA (\%)\\
-\midrule
-\TableOneRows
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[h!]
-\caption{Results from the 19 additional hardware tasks. Task creation dates and times are shown in UTC in 2026. $q$: qubits; $n$: compounds; $D$: nonzero dose choices; $N$: shots. Valid-output percentages include pointwise 95\% Wilson confidence intervals. Opt. counts observed globally optimal outputs. Rows for the same instance represent separate completed tasks.}
-\label{tab:expanded}
-\centering\small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{rrrlrlr}
-\toprule
-$q$ & $n$ & $D$ & UTC date/time & $N$ & Valid \% (95\% CI) & Opt.\\
-\midrule
-\RecoveredRows
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[h!]
-\centering
-\altfigure{figures/figure1.pdf}{Panel A compares feasibility for the original six circuits. Panel B compares individual hardware executions, initial product distributions and ideal circuits through 35 qubits with 4,900 feasible assignments. The last two ideal values are 33.39 and 35.85 percent, compared with hardware values of 6.5 and 3.5 percent. Uniform feasible sampling is always valid.}{\textwidth}
-\caption{Feasibility compared with classical controls and noiseless circuit predictions. \textbf{(A)} The original six circuits. \textbf{(B)} The larger circuits, with individual hardware executions offset horizontally and feasible-set sizes shown below the qubit counts. Hardware error bars are pointwise 95\% Wilson confidence intervals. Other series show numerically calculated probabilities; repeated tasks share one ideal-circuit reference. Connecting lines help distinguish the series and do not establish a scaling law.}
-\label{fig:feasibility}
-\end{figure}
-
-\clearpage
-\begin{figure}[t]
-\centering
-\altfigure{figures/figure2.pdf}{Panel A shows exact optimum probabilities and hardware counts with uncertainty. In the original six-task subset, hardware observes an optimum only at six and eight qubits. Panel B shows calculated 200-draw optimum recovery for the analytic controls. At 15 qubits the rates are 42.7 percent for uniform feasible sampling, 39.0 percent for ideal QAOA, and 25.0 percent for the initial product distribution.}{\textwidth}
-\caption{Optimum recovery compared with the sampling controls. \textbf{(A)} Per-shot optimum probability. Hardware error bars are pointwise 95\% Wilson confidence intervals, including an upper bound when no optimum is observed. Markers are offset slightly for visibility. \textbf{(B)} Calculated probability of finding at least one optimum in 200 independent samples from the three analytic distributions, using Equation~\ref{eq:budget}. These calculations assume independent draws.}
-\label{fig:optimum}
-\end{figure}
 \end{document}

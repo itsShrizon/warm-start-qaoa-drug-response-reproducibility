@@ -28,6 +28,7 @@ python build_recovered_outputs.py
 python build_larger_outputs.py
 python build_figures.py
 python build_revision_outputs.py
+python build_srep_tables.py
 ```
 
 These commands write table fragments and figures to `overleaf/`.
